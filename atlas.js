@@ -1,6 +1,6 @@
 'use strict';
 const byId = id => document.getElementById(id);
-const t = AtlasLocale.pick;
+const t = (_original, english) => english;
 const countries = {DE:['آلمان','Germany'],IT:['ایتالیا','Italy'],FR:['فرانسه','France'],US:['آمریکا','United States'],GB:['بریتانیا','United Kingdom'],JP:['ژاپن','Japan'],SE:['سوئد','Sweden'],KR:['کرهٔ جنوبی','South Korea'],CZ:['چک','Czechia']};
 const entries = Object.entries(archive);
 const count = n => n.toLocaleString(t('fa-IR','en-US'));
@@ -69,7 +69,7 @@ function localize(){
  hero();render();reveal(byId('features'));
  if(byId('detail').open){const expanded=document.querySelector('.catalog')?.open;renderDetail(brand);document.querySelector('.catalog').open=expanded;}
 }
-document.addEventListener('atlas-language',localize);
+
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-brand],[data-photo]');
  if(target?.dataset.brand)openBrand(target.dataset.brand);
